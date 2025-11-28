@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  service-a:
+    build:
+      context: ./service-a
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    container_name: service-a
+    environment:
+      - SERVER_PORT=8080
+  
+  service-b:
+    build:
+      context: ./service-b
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+    container_name: service-b
+    environment:
+      - SERVER_PORT=8080
